@@ -10,7 +10,6 @@ import jakarta.persistence.Column;
 @Entity
 @Table(name = "users") // Avoids reserved keyword issues
 public class User {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -24,8 +23,16 @@ public class User {
     @Column(nullable = false)
     private String role;
 
-    // Default constructor required by JPA
-    public User() {}
+    public User() {
+
+    }
+
+    public User(Long id, String username, String password, String role) {
+        this.id = id;
+        this.username = username;
+        this.password = password;
+        this.role = role;
+    }
 
     // Getters and Setters
     public Long getId() { return id; }
